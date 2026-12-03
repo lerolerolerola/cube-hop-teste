@@ -124,7 +124,7 @@ function onTick() {
   // Friction grows with play time since the last break that was done; doing a break clears it.
   const over = noBreak();
   if (over >= 0 && !streakWarned) { streakWarned = true; toast(tr('toast.streak')); }
-  const fade = S.fade && S.warn > 0 ? Math.min(1, Math.max(0, 1 - l / (S.warn * 60))) : 0;
+  const fade = devFx.wind ? 1 : S.fade && S.warn > 0 ? Math.min(1, Math.max(0, 1 - l / (S.warn * 60))) : 0;
   // Two different signals: time running out = gray + slower music; too long without a break = sepia tint.
   const gray = devFx.gray ? 1 : fade;
   const filter = `grayscale(${gray.toFixed(2)})` + (over >= 0 ? ' sepia(1)' : '') + (devFx.negative || (S.negative && over >= STEP) ? ' invert(1)' : '');
@@ -214,9 +214,9 @@ function addTime() {
 function onLevelDone() {
   const next = (lvl + 1) % LV.length, last = next === 0;
   put(SAVE, { lvl: next, total });
-  modal(`<h2>${tr(last ? 'level.allDone' : 'level.done')}</h2><p>${tr('level.saved', { total })}</p>`, [
-    [tr(last ? 'btn.playAgain' : 'btn.nextLevel'), () => { loadLevel(next); closeModal(); }],
-    [tr('btn.stopHere'), () => endSession('end.great', true)],
+  modal(`<h2>${tr(last ? 'level.allDone' : 'level.done')}</h2><p>${tr('level.saved', { total })}</p><p>${tr('level.goodStop')}</p>`, [
+    [tr('btn.stopHere'), () => endSession('end.great', true)], // #1: stopping is the main choice
+    [tr(last ? 'btn.playAgain' : 'btn.nextLevel'), () => { loadLevel(next); closeModal(); }, 'ghost'],
   ]);
 }
 
@@ -276,7 +276,7 @@ function showTitle() {
   cv.style.filter = lastFilter = '';
   $('hud').classList.add('hidden'); $('pad').classList.add('hidden'); $('title').classList.remove('hidden');
   const wl = Math.max(0, Math.min(S.week * 60 - week.used, dayLeft())), save = get(SAVE, null);
-  $('weekInfo').innerHTML = icons(tr('title.autoLevel', { n: autoLevel()[0] }) + '<br>' + (wl > 0 ? tr('title.leftToday', { min: Math.ceil(wl / 60) })
+  $('weekInfo').innerHTML = icons(tr('title.autoLevel', { n: autoLevel()[0] }) + '<br>' + (wl > 0 ? tr('title.leftToday', { min: Math.ceil(wl / 60) }) + '<br>' + tr('title.week', { used: Math.round(week.used / 60), total: S.week })
     : tr(dayLeft() <= 0 ? 'title.dayUsed' : 'title.weekUsed')));
   $('continue').classList.toggle('hidden', !save || wl <= 0);
   $('newGame').classList.toggle('hidden', wl <= 0);
@@ -391,7 +391,7 @@ function devCard() {
   const lockWeek = () => { week.used = S.week * 60; put('week', week); endSession('end.weekUsed'); };
   modal(`<h2>${tr('dev.title')}</h2><p>${tr('dev.text')}</p>`, [
     [tr('dev.break'), () => { closeModal(); breakTime(); }],
-    [tr('dev.wind'), clock(end - S.warn * 60 + 1)],
+    [(devFx.wind ? ':check: ' : '') + tr('dev.wind'), () => { devFx.wind = !devFx.wind; closeModal(); }], // #20: effects only, the clock stays
     [tr('dev.timeUp'), () => { timeUp = false; clock(end)(); }],
     ...[0, 2, 4, 6].map(m => [tr('dev.noBreak', { min: S.streak + m }), () => { sinceBreak = (S.streak + m) * 60 + 0.5; closeModal(); }]),
     [tr('dev.reset'), () => { used = extra = sinceBreak = snoozes = invertUntil = 0; warned = timeUp = streakWarned = false; for (const k in devFx) devFx[k] = false; closeModal(); }],

@@ -95,7 +95,7 @@ Perto do fim ──► aviso (cores cinzentas, música abranda) ──► "Acabo
 
 O tempo de jogo do dia fica guardado: parar e carregar em CONTINUAR não reinicia o relógio.
 
-**Autonomia:** pontos que a criança ganha quando para por si. Só sobem, ficam guardados entre dias e estão divididos em níveis (o nível 1 precisa de 10 pontos, cada nível seguinte mais 5), para haver sensação de progresso. O nível aparece no ecrã inicial e na barra de cima.
+**Autonomia:** pontos que a criança ganha quando para por si. Só sobem, ficam guardados entre dias e estão divididos em níveis (o nível 1 precisa de 10 pontos, cada nível seguinte mais 5), para haver sensação de progresso. O nível aparece no ecrã inicial e na barra de cima. O ecrã inicial mostra também o tempo que resta hoje e o tempo de jogo da semana ("Esta semana: 30 de 120 min jogados").
 
 | Ação | Pontos |
 |---|---|
@@ -188,7 +188,7 @@ O tempo de cada sessão conta por dia e o total conta por semana (na versão fin
 
 ## 6. Ecrãs finais
 
-- **Nível completo:** mostra as moedas e que o progresso está guardado, com "Próximo nível" ou "Parar aqui".
+- **Nível completo:** mostra as moedas e que o progresso está guardado. O botão principal é **"Parar aqui (+5 autonomia)"**, com a frase "Bom momento para parar: da próxima vez começas aqui."; "Próximo nível" fica em segundo plano (contorno). Com o Pip: "O Pip já está a ficar cansado de saltar... descansamos aqui?"
 - **Cartão final:** minutos jogados hoje, moedas, pontos de autonomia ganhos e "Conta a um adulto o que fizeste hoje".
 
 ---
@@ -234,7 +234,7 @@ O Pip é um ursinho amarelo que aparece no topo do ecrã (com 5 corações de **
 
 Abrir com `?dev` (ou Adultos → Testes → Modo dev). Aparece um botão de ferramentas na barra de cima:
 
-- **Saltar o relógio:** Pausa, Abrandar, O tempo acabou, e 10/12/14/16 min sem pausa (cada passo da fricção). A sequência real acontece, seguindo as definições dos adultos. "Repor relógio" volta ao início.
+- **Saltar o relógio:** Pausa, Abrandar (liga e desliga só os efeitos de fim de tempo, sem mexer no relógio), O tempo acabou, e 10/12/14/16 min sem pausa (cada passo da fricção). A sequência real acontece, seguindo as definições dos adultos. "Repor relógio" volta ao início.
 - **Um efeito de cada vez:** Cinzento, Negativo, Música lenta/desafinada, Trocar controlos, Ignorar saltos, Abanar zangado, Gastar tempo semanal.
 - No computador, cada atividade tem um botão **"Saltar (teste PC)"**; a sesta do telemóvel pode ser testada mantendo a tecla **F**.
 - Quando o tempo acaba, o ecrã inicial mostra "REPOR TEMPO (TESTE)".

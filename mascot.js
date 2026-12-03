@@ -91,6 +91,7 @@ wrap('breakTime', (orig, keep) => {
 wrap('calm', (orig, done, back) => orig(() => { done(); feed(1); say(tr('pip.calmToo'), 'happy'); }, back));
 
 wrap('timesUp', orig => { orig(); say(tr('pip.sleepy'), 'sleep'); });
+wrap('onLevelDone', orig => { orig(); say(tr('pip.levelStop')); }); // #1
 
 wrap('endSession', (orig, msg, saved) => {
   orig(msg, saved);

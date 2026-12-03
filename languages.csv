@@ -40,6 +40,7 @@ tut4.text;[To write: daily session and weekly time];[Por escrever: sessão do di
 btn.next;:play: Next;:play: Seguinte
 btn.skipGuide;Skip;Saltar
 title.autoLevel;:trophy: Autonomy level {n};:trophy: Nível de autonomia {n}
+title.week;This week: {used} of {total} min played;Esta semana: {used} de {total} min jogados
 title.leftToday;Play time left today: {min} min;Tempo de jogo que resta hoje: {min} min
 title.dayUsed;Today's play time is used up. See you tomorrow! :moon:;O tempo de jogo de hoje acabou. Até amanhã! :moon:
 title.weekUsed;This week's play time is used up. It comes back on Monday! :moon:;O tempo de jogo desta semana acabou. Volta na segunda-feira! :moon:
@@ -92,7 +93,7 @@ btn.stopNow;:flag: Stop now;:flag: Parar agora
 btn.plus5;+5 min (grown-up);+5 min (adulto)
 btn.playAgain;:play: Play again;:play: Jogar outra vez
 btn.nextLevel;:play: Next level;:play: Próximo nível
-btn.stopHere;:flag: Stop here;:flag: Parar aqui
+btn.stopHere;:flag: Stop here (+5 autonomy);:flag: Parar aqui (+5 autonomia)
 btn.home;:home: Home;:home: Início
 btn.ok;OK;OK
 btn.cancel;Cancel;Cancelar
@@ -141,6 +142,7 @@ timesUp.title;:clock: Time's up!;:clock: Acabou o tempo!
 timesUp.text;That's all for today. Your progress is saved.;Por hoje chega. O teu progresso fica guardado.
 level.done;:star: Level complete!;:star: Nível completo!
 level.allDone;:trophy: You finished every level!;:trophy: Acabaste todos os níveis!
+level.goodStop;A good moment to stop: next time you start here.;Bom momento para parar: da próxima vez começas aqui.
 level.saved;:gem: {total} coins · progress saved;:gem: {total} moedas · progresso guardado
 end.great;Great playing!;Jogaste muito bem!
 end.weekUsed;This week is used up;A semana está gasta
@@ -245,4 +247,5 @@ Let's put him to bed?";"O Pip está com sono!
 Vamos pô-lo a dormir?"
 pip.calmToo;Pip feels calm too :smile:;O Pip também está calmo :smile:
 pip.sleepy;Pip is sleepy. Time to rest!;O Pip está com sono. Hora de descansar!
+pip.levelStop;Pip is getting tired of jumping... rest here?;O Pip já está a ficar cansado de saltar... descansamos aqui?
 pip.onTime;Thank you for stopping on time! Pip is going to sleep :moon:;Obrigado por parares a tempo! O Pip vai dormir :moon:
