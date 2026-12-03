@@ -14,7 +14,7 @@
 <title>Cube Hop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -40,26 +40,24 @@
 <div id="title" class="screen">
   <h1>CUBE<br>HOP</h1>
   <div id="petTitle" class="hidden"></div>
-  <div id="pick" class="btns"><button id="withPip"></button><button id="noPip" data-t="title.noPip"></button></div>
   <p id="weekInfo"></p>
   <div class="btns">
     <button id="continue" data-t="title.continue"></button>
     <button id="newGame" data-t="title.newGame"></button>
     <button id="resetWeek" data-t="title.resetTime"></button>
   </div>
-  <p class="pc" data-t="title.pcHelp"></p>
-  <div class="btns"><button id="howTo" class="ghost" data-t="title.howTo"></button><button id="parents" class="ghost" data-t="title.grownUps"></button></div>
+  <div id="corner"><button id="howTo" class="ghost" data-t="title.howTo"></button><button id="parents" class="ghost" data-t="title.grownUps"></button></div><!-- #26 -->
 </div>
 
 <div id="modal" class="screen hidden"></div>
 
-<script src="lang.js?v=46"></script>
-<script src="levels.js?v=46"></script>
-<script src="icons.js?v=46"></script>
+<script src="lang.js?v=47"></script>
+<script src="levels.js?v=47"></script>
+<script src="icons.js?v=47"></script>
 <script>for (const e of document.querySelectorAll('#hud, #pad, #title')) e.innerHTML = icons(e.innerHTML); applyText();</script>
-<script src="game.js?v=46"></script>
-<script src="session.js?v=46"></script>
-<script src="mascot.js?v=46"></script>
+<script src="game.js?v=47"></script>
+<script src="session.js?v=47"></script>
+<script src="mascot.js?v=47"></script>
 <script>
 // A file that didn't load (weak connection) leaves a blue screen with the D-pad icons as text: reload once.
 try {

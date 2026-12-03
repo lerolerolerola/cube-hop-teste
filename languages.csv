@@ -20,8 +20,6 @@ Faz as pausas com o Pip para lhe dar energia"
 hud.cubesHelp;":gem: Coins! Collect them in every level.
 You keep them, even when you stop playing.";":gem: Moedas! Apanha-as em todos os níveis.
 Ficam guardadas, mesmo quando paras de jogar."
-title.withPip;WITH PIP;COM O PIP
-title.noPip;NO MASCOT;SEM MASCOTE
 title.continue;:play: CONTINUE;:play: CONTINUAR
 title.newGame;NEW GAME;NOVO JOGO
 title.resetTime;:reset: RESET TIME (TEST);:reset: REPOR TEMPO (TESTE)
@@ -154,6 +152,7 @@ pause.title;:pause: Paused;:pause: Em pausa
 gate.title;For grown-ups;Para adultos
 gate.question;Password:;Palavra-passe:
 gate.wrong;Not quite, try again!;Não é bem isso, tenta outra vez!
+settings.auto;Winding down near the end, the effects of playing long without a break and the other rules work on their own.;O abrandar perto do fim, os efeitos de jogar muito tempo sem pausa e as outras regras funcionam sozinhos.
 settings.title;:gear: Grown-up settings;:gear: Definições para adultos
 settings.info;"Played this week: {used} of {total} min
 Autonomy: level {lv} ({pts} points)";"Jogado esta semana: {used} de {total} min

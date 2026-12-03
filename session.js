@@ -240,13 +240,18 @@ function grownUp(then, back, note = '') {
   $('gate').focus();
 }
 
+// #23: grown-ups see only the play time and which activities; the rest is fixed (all of it shows in test mode, ?dev).
+const FOR_PARENTS = ['session', 'breakEvery', 'week', 'photo', 'walk', 'calm', 'hum', 'rest'];
+
 // Settings that only matter when another one is on: [setting]: the one it depends on.
 const SHOW_IF = { steps: 'walk', restSecs: 'rest', ...Object.fromEntries(Object.keys(COLORS).map(c => [c, 'photo'])) };
 
 function settingsCard() {
   const dep = k => SHOW_IF[k] ? ` data-if="${SHOW_IF[k]}"` : '';
-  let html = `<button class="ghost x" id="closeX" aria-label="${txt('btn.cancel')}">:close:</button><h2>${tr('settings.title')}</h2><p>${tr('settings.info', { used: Math.round(week.used / 60), total: S.week, lv: autoLevel()[0], pts: auto.pts })}</p>`;
-  for (const [head, fields] of FORM) {
+  let html = `<button class="ghost x" id="closeX" aria-label="${txt('btn.cancel')}">:close:</button><h2>${tr('settings.title')}</h2><p>${tr('settings.info', { used: Math.round(week.used / 60), total: S.week, lv: autoLevel()[0], pts: auto.pts })}</p>${S.dev ? '' : `<p>${tr('settings.auto')}</p>`}`;
+  for (const [head, all] of FORM) {
+    const fields = all.filter(k => S.dev || FOR_PARENTS.includes(k));
+    if (!fields.length) continue;
     html += `<h3${fields.every(k => SHOW_IF[k] === SHOW_IF[fields[0]]) ? dep(fields[0]) : ''}>${tr(head)}</h3>`;
     for (const k of fields) {
       const label = tr(COLORS[k] ? 'color.' + k : 'set.' + k);
@@ -257,7 +262,7 @@ function settingsCard() {
   }
   modal(html, [
     [tr('btn.save'), () => {
-      for (const k in DEFAULTS) S[k] = typeof DEFAULTS[k] === 'number' ? Math.max(0, +$('s_' + k).value || 0) : $('s_' + k).checked;
+      for (const k in DEFAULTS) if ($('s_' + k)) S[k] = typeof DEFAULTS[k] === 'number' ? Math.max(0, +$('s_' + k).value || 0) : $('s_' + k).checked;
       put('settings', S); showTitle();
     }],
     [tr('btn.resetAuto'), () => { auto.pts = 0; put('auto', auto); settingsCard(); }, 'ghost'],
@@ -265,8 +270,8 @@ function settingsCard() {
     [tr('btn.cancel'), showTitle, 'ghost'],
   ]);
   onPress($('closeX'), showTitle);
-  const sync = () => $('modal').querySelectorAll('[data-if]').forEach(e => e.classList.toggle('hidden', !$('s_' + e.dataset.if).checked));
-  for (const k of new Set(Object.values(SHOW_IF))) $('s_' + k).addEventListener('change', sync);
+  const sync = () => $('modal').querySelectorAll('[data-if]').forEach(e => e.classList.toggle('hidden', !$('s_' + e.dataset.if)?.checked));
+  for (const k of new Set(Object.values(SHOW_IF))) $('s_' + k)?.addEventListener('change', sync);
   sync();
 }
 
@@ -289,7 +294,7 @@ const GUIDE = ['play', 'clock', 'trophy', 'hourglass'];
 function tutorial(i = 0) {
   put('tutorial', true);
   const n = GUIDE.length, last = i === n - 1;
-  modal(`<p class="step">${tr('tut.step', { n: i + 1, total: n })}</p><h2>:${GUIDE[i]}: ${tr(`tut${i + 1}.title`)}</h2><p>${tr(`tut${i + 1}.text`)}</p>`,
+  modal(`<p class="step">${tr('tut.step', { n: i + 1, total: n })}</p><h2>:${GUIDE[i]}: ${tr(`tut${i + 1}.title`)}</h2><p>${tr(`tut${i + 1}.text`)}</p>${i ? '' : `<p class="pc">${tr('title.pcHelp')}</p>`}`,
     [[last ? tr('btn.ok') : tr('btn.next'), last ? showTitle : () => tutorial(i + 1)],
       ...(i ? [[tr('btn.back'), () => tutorial(i - 1), 'ghost']] : []), ...(last ? [] : [[tr('btn.skipGuide'), showTitle, 'ghost']])]);
 }

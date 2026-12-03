@@ -4,9 +4,10 @@
 // (In the code the hearts are still called food / feed.)
 // Wraps session.js functions instead of editing them, so the base game is unchanged when the mascot is off.
 const PET = 'Pip', FULL = 5;
-DEFAULTS.mascot = false;
+DEFAULTS.mascot = true;
 FORM.splice(FORM.length - 1, 0, ['form.mascot', ['mascot']]);
-if (/[?&]mascot\b/.test(location.search)) S.mascot = true;
+// #26/#38: the game is played with Pip; only test mode (?dev) can turn Pip off, from the grown-ups panel.
+if (!S.dev || S.mascot === undefined || /[?&]mascot\b/.test(location.search)) S.mascot = true;
 
 let pet = { food: 3, ...get('pet', {}) }, step = -1;
 const mood = () => t < invertUntil ? 'scared' : pet.food >= 4 ? 'happy' : pet.food >= 2 ? 'ok' : 'sad';
@@ -109,17 +110,10 @@ wrap('onTick', orig => {
 });
 
 wrap('startSession', (orig, ...a) => { step = -1; orig(...a); petHud(); });
-// Choice on the title screen; remembered with the other settings.
 onPress($('pet'), () => toast(tr('hud.petHelp')));
-const choose = on => { S.mascot = on; put('settings', S); showTitle(); };
-onPress($('withPip'), () => choose(true));
-onPress($('noPip'), () => choose(false));
 
 const _showTitle = showTitle;
 window.showTitle = () => {
   _showTitle(); petHud();
-  $('withPip').className = S.mascot ? '' : 'ghost';
-  $('withPip').innerHTML = petSVG('happy', 18) + ' ' + tr('title.withPip');
-  $('noPip').className = S.mascot ? 'ghost' : '';
 };
 showTitle();
