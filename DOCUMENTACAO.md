@@ -60,7 +60,7 @@ Podem juntar-se: `?mascot&dev&lang=pt`.
 
 - **Moedas:** redondas, apanham-se pelos níveis e ficam guardadas. Ao apanhar a primeira aparece uma explicação; tocar no contador de moedas mostra-a outra vez.
 - **Checkpoint (bandeira):** ativa ao passar pela coluna da bandeira, mesmo a saltar por cima. Ao morrer, volta-se ao último checkpoint.
-- **Depois de morrer:** durante 2 segundos os inimigos não fazem mal (o boneco pisca), para um inimigo parado em cima do checkpoint não matar a criança sem parar. Espinhos e quedas continuam a matar.
+- **Depois de morrer:** durante 2 segundos os inimigos não fazem mal (o boneco pisca), para um inimigo parado em cima do checkpoint não matar a criança sem parar. Espinhos e quedas continuam a matar. Os inimigos dão meia-volta quando chegam a uma bandeira, por isso um checkpoint é sempre um sítio seguro.
 - **Progresso:** fica guardado no início de cada nível.
 
 ### O ecrã de jogo

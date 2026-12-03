@@ -98,7 +98,8 @@ function loadLevel(i) {
   map = rows.map(r => r.padEnd(w).split(''));
   enemies = []; parts = []; startTotal = total;
   map.forEach((row, y) => row.forEach((c, x) => {
-    if (c === 'P') spawn = { x: x * T + 3, y: y * T + 2 };
+    // y + 1: feet 1 px above the ground; touching it counted as a wall and pushed you a tile right (into a gap at an edge flag)
+    if (c === 'P') spawn = { x: x * T + 3, y: y * T + 1 };
     if (c === 'E') enemies.push({ x: x * T + 2, y: y * T + 4, w: 12, h: 12, vx: 0, vy: 0, dir: -1 });
     if (c === 'P' || c === 'E') row[x] = ' ';
   }));
@@ -205,7 +206,7 @@ function update() {
   // Checkpoint: passing the flag's column counts, even jumping over it (climbing: getting above its row).
   map.forEach((r, y) => r.forEach((c, x) => {
     if (c === 'F' && (TALL ? p.y < (y + 1) * T : p.x < (x + 1) * T && p.x + p.w >= x * T)) {
-      r[x] = 'f'; spawn = { x: x * T + 3, y: y * T + 2 }; sfx(660, 0.1); sfx(880, 0.2); toast(tr('game.checkpoint'));
+      r[x] = 'f'; spawn = { x: x * T + 3, y: y * T + 1 }; sfx(660, 0.1); sfx(880, 0.2); toast(tr('game.checkpoint'));
     }
   }));
   const bottom = map.length * T + 16;
@@ -215,7 +216,9 @@ function update() {
     e.vx = e.dir * (LV[lvl].enemySpeed || 0.5);
     e.vy = Math.min(e.vy + GRAV, 7); move(e);
     const ahead = tile(Math.floor((e.dir > 0 ? e.x + e.w + 1 : e.x - 1) / T), Math.floor((e.y + e.h + 2) / T));
-    if (e.wall || (e.ground && !solid(ahead))) e.dir *= -1;
+    // enemies turn back at a flag: a checkpoint is a safe spot, so you never respawn next to an enemy
+    const flag = 'Ff'.includes(tile(Math.floor((e.dir > 0 ? e.x + e.w + 1 : e.x - 1) / T), Math.floor((e.y + e.h / 2) / T)));
+    if (e.wall || flag || (e.ground && !solid(ahead))) e.dir *= -1;
     if (e.y > bottom) e.dead = true;
     if (!e.dead && hit(p, e)) {
       if (p.dash || (p.vy > 0 && p.y + p.h - e.y < 8)) {
