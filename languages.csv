@@ -28,13 +28,13 @@ title.grownUps;:gear: Grown-ups;:gear: Adultos
 title.howTo;:chat: How to play;:chat: Como jogar
 tut.step;Step {n} of {total};Passo {n} de {total}
 tut1.title;How to play;Como jogar
-tut1.text;[To write: controls and goal of the game];[Por escrever: comandos e objetivo do jogo]
+tut1.text;Get to the door at the end of each level. D-pad to walk, A to jump (twice in the air), B to dash. Coins stay saved, and flags save your spot.;Chega à porta no fim de cada nível. D-pad para andar, A para saltar (duas vezes no ar), B para o dash. As moedas ficam guardadas e as bandeiras guardam o sítio onde estás.
 tut2.title;Breaks;As pausas
-tut2.text;[To write: what happens at a break and the activities];[Por escrever: o que acontece na pausa e as atividades]
+tut2.text;"Every now and then Pip asks for a break. You pick something to do away from the screen: take a walk, breathe, find a color... You can say ""Not now"", but if you put it off too often the game starts acting strange.";"De vez em quando o Pip pede uma pausa. Escolhes uma atividade fora do ecrã: dar uma volta, respirar, encontrar uma cor... Podes dizer ""Agora não"", mas se adiares muitas vezes o jogo começa a ficar estranho."
 tut3.title;Autonomy;Autonomia
-tut3.text;[To write: what autonomy is and how to earn points];[Por escrever: o que é a autonomia e como se ganham pontos]
+tut3.text;You earn points when you stop on your own: taking the breaks, stopping at the end of a level or before time is up. Points never go down and raise your level (the trophy).;Ganhas pontos quando paras por ti: ao fazer as pausas, ao parar no fim de um nível ou antes de o tempo acabar. Os pontos nunca descem e fazem subir o teu nível (o troféu).
 tut4.title;Weekly play time;Tempo de jogo semanal
-tut4.text;[To write: daily session and weekly time];[Por escrever: sessão do dia e tempo por semana]
+tut4.text;You have play time for each day and each week, set by a grown-up. The bar at the top shows how much is left, and its mark shows the next break. When it runs out, that's it for today: your progress is saved.;Tens um tempo de jogo por dia e por semana, que um adulto define. A barra em cima mostra quanto falta e a marca mostra a próxima pausa. Quando acaba, por hoje chega: o teu progresso fica guardado.
 btn.next;:play: Next;:play: Seguinte
 btn.skipGuide;Skip;Saltar
 title.autoLevel;:trophy: Autonomy level {n};:trophy: Nível de autonomia {n}
